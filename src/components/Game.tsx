@@ -1,9 +1,9 @@
 import { useState } from "react";
 import Board from "./Board";
-import type { BoardType } from "../types";
+import type { BlockColor, BoardType } from "../types";
 
 function generateBoard(): BoardType {
-  const colors: ("red" | "blue" | "green" | "yellow")[] = ["red", "blue", "green", "yellow"];
+  const colors: BlockColor[] = ["red", "blue", "green", "yellow", "purple"];
   const allBlocks = colors.flatMap((color) => [color, color, color]);
 
   allBlocks.sort(() => Math.random() - 0.5);
@@ -13,6 +13,7 @@ function generateBoard(): BoardType {
     allBlocks.slice(3, 6),
     allBlocks.slice(6, 9),
     allBlocks.slice(9, 12),
+    allBlocks.slice(12, 15),
     [],
   ];
 }
@@ -37,6 +38,7 @@ function Game() {
   
   function handleColumnClick(index: number) {
     if (hasWon) return;
+
     if (selectedColumn === null) {
       setSelectedColumn(index);
     } else {
@@ -72,9 +74,11 @@ function Game() {
 
       setBoard(newBoard);
       setMoves((prev) => prev + 1);
+
       if (checkWin(newBoard)) {
         setHasWon(true);
       }
+
       setSelectedColumn(null);
     }
   }
